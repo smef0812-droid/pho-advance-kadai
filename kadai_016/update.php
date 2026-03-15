@@ -34,9 +34,9 @@ if (isset($_POST['submit'])) {
         // 更新した件数を取得する
         $count = $stmt_update->rowCount();
 
-        $message = "商品を{$count}件編集しました。";
+        $message = "書籍を{$count}件編集しました。";
 
-        // 商品一覧ページにリダイレクトさせる（同時にmessageパラメータも渡す）
+        // 書籍一覧ページにリダイレクトさせる（同時にmessageパラメータも渡す）
         header("Location: read.php?message={$message}");
     } catch (PDOException $e) {
         exit($e->getMessage());
@@ -68,7 +68,6 @@ if (isset($_GET['id'])) {
             exit('idパラメータの値が不正です。');
         }
 
-        // vendorsテーブルからvendor_codeカラムのデータを取得するためのSQL文を変数$sql_select_vendor_codesに代入する
         $sql_select_genre_codes = 'SELECT genre_code FROM genres';
 
         // SQL文を実行する
@@ -92,7 +91,7 @@ if (isset($_GET['id'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>商品編集</title>
+    <title>書籍編集</title>
     <link rel="stylesheet" href="css/style.css">
 
     <!-- Google Fontsの読み込み -->
@@ -104,12 +103,12 @@ if (isset($_GET['id'])) {
 <body>
     <header>
         <nav>
-            <a href="index.php">商品管理アプリ</a>
+            <a href="index.php">書籍管理アプリ</a>
         </nav>
     </header>
     <main>
         <article class="registration">
-            <h1>商品編集</h1>
+            <h1>書籍編集</h1>
             <div class="back">
                 <a href="read.php" class="btn">&lt; 戻る</a>
             </div>

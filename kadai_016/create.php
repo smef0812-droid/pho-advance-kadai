@@ -33,11 +33,10 @@ if (isset($_POST['submit'])) {
         exit($e->getMessage());
     }
 }
-// セレクトボックスの選択肢として設定するため、仕入先コードの配列を取得する
+
 try {
     $pdo = new PDO($dsn, $user, $password);
 
-    // vendorsテーブルからvendor_codeカラムのデータを取得するためのSQL文を変数$sql_selectに代入する
     $sql_select = 'SELECT genre_code FROM genres';
 
     // SQL文を実行する
@@ -58,7 +57,7 @@ try {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>商品登録</title>
+    <title>書籍登録</title>
     <link rel="stylesheet" href="css/style.css">
 
     <!-- Google Fontsの読み込み -->
@@ -70,7 +69,7 @@ try {
 <body>
     <header>
         <nav>
-            <a href="index.php">商品管理アプリ</a>
+            <a href="index.php">書籍管理アプリ</a>
         </nav>
     </header>
     <main>
